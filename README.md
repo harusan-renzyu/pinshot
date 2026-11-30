@@ -1,38 +1,37 @@
 # Shot
 
-画面を撮って、番号を打って、AIに渡す。macOS向けスクリーンショット注釈ツール。
-
-*Capture, number, hand to your AI. A macOS screenshot annotation tool.*
+Capture, number, hand to your AI. A macOS screenshot annotation tool.
 
 ![library](assets/library.png)
 
-## できること / What it does
+## What it does
 
-- **⌘⇧4 / ⌘⇧3 / ⌘⇧2** — 領域撮影・全画面撮影・OCR(文字起こししてコピー)
-- **番号スポット** — 画像をドラッグすると①②③…が打てる。キャプションを付けると「画像+番号コメント」をセットでコピー(プロンプトコピー)できるので、AIへの指示が「この画像の2番のところ」で通じる
-- **保存しても番号は続く** — ①を焼き込んで保存し、後で開き直して追加すれば②から始まる(メタデータはPNG自体に埋込み。ファイルを移動してもリネームしても追従)
-- **ライブラリ** — プロジェクト別の整理、ラバーバンド範囲選択、⌘Zで削除取り消し(ゴミ箱から復元)
-- **多言語** — 日本語・English・Deutsch・中文(简体)。端末の言語に自動追従、メニューから切替も可
-- **権限は「画面収録」1つだけ** — それ以外は一切要求しません
+- **⌘⇧4 / ⌘⇧3 / ⌘⇧2** — region capture, fullscreen capture, OCR (copies text out of any region)
+- **Numbered spots** — drag across the image and ①②③ drop in, each with a caption. ⇧⌘C copies image + numbered notes as a set, so "fix the part numbered 2" is a complete instruction for your AI
+- **Numbering survives saving** — burn in ①, save, reopen later, and the next spot is ②. The metadata lives inside the PNG itself, so moving and renaming never breaks it
+- **PiP captures** — shots float in at the bottom-right corner. Click to edit, drag straight into Slack or an AI chat, or let them fade — the file is already in your library
+- **Library** — projects, rubber-band selection, ⌘Z undeletes from the Trash
+- **Multilingual** — English, Japanese, German, Simplified Chinese. Follows your system language, switchable from the menu
+- **One permission only** — Screen Recording. Nothing else is ever requested, and everything stays on disk locally
 
-## インストール / Install
+## Install
 
-1. [Releases](../../releases) から最新の `ShotInstaller.dmg` をダウンロード
-2. 開いて `Shot.app` をApplicationsフォルダにドラッグ — インストールはこれだけです
-3. 初回起動時に表示される案内に従って「画面収録」を許可
+1. Download the latest `ShotInstaller.dmg` from [Releases](../../releases)
+2. Open it and drag `Shot.app` into Applications — that's the whole install
+3. On first launch, follow the guide and grant Screen Recording
 
-アカウント登録・ログインはありません。インストールしたらメニューバーに常駐するだけです。
+No accounts, no sign-in. It lives in your menu bar.
 
-> 現在ベータ版のため、初回は右クリック→「開く」が必要な場合があります。
-> 公証済みビルドに移行次第、この手順は不要になります。
+> Beta builds are not yet notarized — you may need to right-click → Open the
+> first time. This step disappears once notarized builds ship.
 
-## 支援 / Support
+## Support
 
-Shotは個人開発の無料ツールです。気に入ったら寄付で支えてもらえると嬉しいです。
+Shot is a free tool built by one person. If you'd like it to keep growing, donations help:
 
-- **Ko-fi**: (準備中 — coming soon)
-- **GitHub Sponsors**: (準備中 — coming soon)
+- **Ko-fi**: (coming soon)
+- **GitHub Sponsors**: (coming soon)
 
-## ライセンス / License
+## License
 
-現時点ではソースコード非公開のバイナリ配布です。OSS化は検討中。
+Distributed as a binary for now; open-sourcing is under consideration.
