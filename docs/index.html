@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shot — 撮って、番号を打って、AIに渡す</title>
+<meta name="description" content="macOS向けスクリーンショット注釈ツール。⌘⇧4で撮影、番号スポット+キャプションでAIへの指示が速くなる。">
+<style>
+  :root { --ink: #000; --paper: #fff; --red: #E30613; --gray: #666; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, "Hiragino Kaku Gothic ProN", sans-serif; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 28px; }
+
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 0 18px; border-bottom: 2px solid var(--ink); }
+  .wordmark { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+  .wordmark em { font-style: normal; color: var(--red); }
+  nav a { color: var(--ink); text-decoration: none; font-size: 13px; margin-left: 22px; border-bottom: 1px solid transparent; }
+  nav a:hover { border-bottom-color: var(--ink); }
+
+  .hero { padding: 84px 0 64px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 62px); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; }
+  .hero h1 .kbd { white-space: nowrap; }
+  .hero .sub { margin-top: 26px; font-size: 15px; line-height: 1.9; color: var(--gray); max-width: 560px; }
+  .cta { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; font-size: 15px; padding: 16px 30px; }
+  .btn:hover { background: var(--red); }
+  .btn-note { font-size: 12px; color: var(--gray); }
+
+  .scribble { position: relative; display: inline-block; }
+  .scribble svg { position: absolute; left: -6%; top: -18%; width: 112%; height: 136%; pointer-events: none; overflow: visible; }
+
+  .specs { border-top: 2px solid var(--ink); padding: 54px 0; }
+  .specs h2, .section-title { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 34px; }
+  .row { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid #e0e0e0; }
+  .row:last-child { border-bottom: none; }
+  .row .num { color: var(--red); font-weight: 700; font-size: 13px; padding-top: 2px; }
+  .row h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .row p { font-size: 13.5px; line-height: 1.75; color: #333; }
+
+  .shots { border-top: 2px solid var(--ink); padding: 54px 0; }
+  .shots figure { margin: 0 0 40px; }
+  .shots img { width: 100%; display: block; border: 2px solid var(--ink); }
+  .shots figcaption { font-size: 12px; color: var(--gray); margin-top: 10px; }
+
+  .honesty { border-top: 2px solid var(--ink); padding: 54px 0; }
+  .honesty .row p { color: #333; }
+
+  .support { border-top: 2px solid var(--ink); padding: 54px 0; }
+  .support p { font-size: 13.5px; line-height: 1.8; color: #333; max-width: 540px; }
+
+  footer { border-top: 1px solid #e0e0e0; padding: 26px 0 40px; font-size: 12px; color: var(--gray); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;}
+  footer a { color: var(--gray); }
+  kbd { font-family: inherit; border: 1px solid var(--ink); padding: 1px 6px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="wordmark">Shot<em>.</em></div>
+  <nav>
+    <a href="#features">機能</a>
+    <a href="#honesty">権限について</a>
+    <a href="#support">支援</a>
+    <a href="https://github.com/harusan-renzyu/shot">GitHub</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1><span class="kbd">⌘⇧4</span> で撮って、<br>番号を打って、<br><span class="scribble">AIに渡す。<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M4,20 C4,8 30,2 52,3 C78,4 97,10 96,20 C95,31 70,37 48,36 C24,35 3,30 5,19 C6,11 26,5 50,4" fill="none" stroke="#E30613" stroke-width="2" stroke-linecap="round"/></svg></span></h1>
+  <p class="sub">macOSのためのスクリーンショット注釈ツール。撮った画像に①②③と番号を打ち、キャプションを添えて、画像と説明文をワンクリックでコピー。「この画像の2番のところを直して」が、そのままAIへの指示になります。</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/harusan-renzyu/shot/releases/latest">ダウンロード — macOS</a>
+    <span class="btn-note">無料 · アカウント不要 · 権限は「画面収録」だけ</span>
+  </div>
+</section>
+
+<section class="specs" id="features">
+  <h2>機能 — Features</h2>
+  <div class="row"><div class="num">01</div><div>
+    <h3>撮ったら、その場で番号</h3>
+    <p>画像をドラッグすると①②③…のスポットが打てます。それぞれにキャプションを添えられます。保存して開き直しても番号は続きから——メタデータはPNG自体に埋め込まれるので、移動もリネームも壊れません。</p>
+  </div></div>
+  <div class="row"><div class="num">02</div><div>
+    <h3>プロンプトコピー</h3>
+    <p>⇧⌘Cひとつで「画像+番号コメント」をセットでコピー。AIチャットに貼れば、画像のどこの話かが番号で通じます。ターミナルに貼れば画像パスとキャプションの1行テキスト。</p>
+  </div></div>
+  <div class="row"><div class="num">03</div><div>
+    <h3>撮影はPiPで届く</h3>
+    <p>撮った画像は画面右下に小さく浮かびます。クリックで編集、そのままドラッグでSlackやAIチャットに放り込めます。放っておけば消えます——ファイルはすでにライブラリに保存済みです。</p>
+  </div></div>
+  <div class="row"><div class="num">04</div><div>
+    <h3>ライブラリとOCR</h3>
+    <p>プロジェクト別の整理、範囲選択、⌘Zで削除の取り消し。⌘⇧2で範囲の文字をそのままテキストコピーするOCR。日本語・English・Deutsch・中文に対応。</p>
+  </div></div>
+</section>
+
+<section class="shots">
+  <h2 class="section-title">画面 — Screens</h2>
+  <figure><img src="library.png" alt="ライブラリ — プロジェクトとグリッド"><figcaption>ライブラリ。黒い反転が選択、赤い数字がキャプション数。</figcaption></figure>
+  <figure><img src="editor.png" alt="エディタ — 番号スポットとキャプション"><figcaption>エディタ。アクティブなツールは黒で反転、構造は罫線だけ。</figcaption></figure>
+</section>
+
+<section class="honesty" id="honesty">
+  <h2 class="section-title">権限について — Permissions</h2>
+  <div class="row"><div class="num">01</div><div>
+    <h3>要求するのは「画面収録」だけ</h3>
+    <p>スクリーンショットを撮るために必要な、ただひとつの権限です。アクセシビリティも入力監視も要求しません。初回起動の案内に従ってオンにすれば、あとは何もありません。</p>
+  </div></div>
+  <div class="row"><div class="num">02</div><div>
+    <h3>データはすべてローカル</h3>
+    <p>画像は ~/Pictures/Shot に保存されます。サーバーへの送信、解析、トラッキングはありません。アカウント登録もログインもありません。</p>
+  </div></div>
+</section>
+
+<section class="support" id="support">
+  <h2 class="section-title">支援 — Support</h2>
+  <p>Shotは個人開発の無料ツールです。開発が続くと嬉しいと思ったら、寄付で支えてください。Ko-fiとGitHub Sponsorsに対応予定です——開設次第ここに並びます。今はGitHubのスターも励みになります。</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/harusan-renzyu/shot">GitHubでスターを付ける</a>
+  </div>
+</section>
+
+<footer>
+  <span>Shot — macOS screenshot annotation</span>
+  <span><a href="https://github.com/harusan-renzyu/shot/releases">Releases</a> · <a href="https://github.com/harusan-renzyu/shot">GitHub</a></span>
+</footer>
+
+</div>
+</body>
+</html>
