@@ -22,6 +22,9 @@
   .hero h1 { font-size: clamp(34px, 6vw, 62px); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; }
   .hero h1 .kbd { white-space: nowrap; }
   .hero .sub { margin-top: 26px; font-size: 15px; line-height: 1.9; color: var(--gray); max-width: 560px; }
+  .demo { margin: 44px 0 0; }
+  .demo video { width: 100%; max-width: 880px; display: block; border: 1px solid var(--ink); }
+  .demo figcaption { margin-top: 10px; font-size: 12px; color: var(--gray); }
   .cta { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
   .btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; font-size: 15px; padding: 16px 30px; }
   .btn:hover { background: var(--red); }
@@ -74,6 +77,8 @@
     <a class="btn" href="https://github.com/harusan-renzyu/shot/releases/latest">Download — macOS</a>
     <span class="btn-note">Free · no account · only the Screen Recording permission</span>
   </div>
+
+  <figure class="demo"><video src="shot-demo.mp4" autoplay muted loop playsinline poster="library.png"></video><figcaption>Capture, number, copy — hand it to your AI in one motion.</figcaption></figure>
 </section>
 
 <section class="specs" id="features">

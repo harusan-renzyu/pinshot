@@ -2,6 +2,8 @@
 
 Capture, number, hand to your AI. A macOS screenshot annotation tool.
 
+![demo](assets/shot-demo.gif)
+
 ![library](assets/library.png)
 
 ## What it does
