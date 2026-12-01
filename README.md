@@ -1,4 +1,4 @@
-# Shot
+# Pinshot
 
 Capture, number, hand to your AI. A macOS screenshot annotation tool.
 
@@ -18,8 +18,8 @@ Capture, number, hand to your AI. A macOS screenshot annotation tool.
 
 ## Install
 
-1. Download the latest `ShotInstaller.dmg` from [Releases](../../releases)
-2. Open it and drag `Shot.app` into Applications — that's the whole install
+1. Download the latest `PinshotInstaller.dmg` from [Releases](../../releases)
+2. Open it and drag `Pinshot.app` into Applications — that's the whole install
 3. On first launch, follow the guide and grant Screen Recording
 
 No accounts, no sign-in. It lives in your menu bar.
@@ -29,7 +29,7 @@ No accounts, no sign-in. It lives in your menu bar.
 
 ## Support
 
-Shot is a free tool built by one person. If you'd like it to keep growing, donations help:
+Pinshot is a free tool built by one person. If you'd like it to keep growing, donations help:
 
 - **Ko-fi**: (coming soon)
 - **GitHub Sponsors**: (coming soon)
