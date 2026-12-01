@@ -36,4 +36,4 @@ Shot is a free tool built by one person. If you'd like it to keep growing, donat
 
 ## License
 
-Distributed as a binary for now; open-sourcing is under consideration.
+[MIT](LICENSE) — free for personal and commercial use. The source code is not yet public; opening it is under consideration.
