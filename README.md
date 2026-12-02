@@ -31,7 +31,7 @@ No accounts, no sign-in. It lives in your menu bar.
 
 Pinshot is a free tool built by one person. If you'd like it to keep growing, donations help:
 
-- **Ko-fi**: (coming soon)
+- **[Ko-fi](https://ko-fi.com/haru_san)** — buy me a coffee
 - **GitHub Sponsors**: (coming soon)
 
 ## License
